@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,22 +8,31 @@
 </head>
 <body>
     <nav>
-        <h1>🛒 My Shop</h1>
+        <h1>🛒 Brand</h1>
+        <div class="search-bar">
+            <form action="/products" method="GET" style="display:flex;width:100%">
+                <input type="text" name="search" placeholder="Search products..." value="<%= typeof search != 'undefined' ? search : '' %>">
+                <button type="submit">🔍</button>
+            </form>
+        </div>
         <a href="/">Home</a>
         <a href="/products">Products</a>
     </nav>
+
     <h2>All Products</h2>
     <div class="products-grid">
+        <% products.forEach(product => { %>
         <div class="product-card">
-            <h3>Product 1</h3>
-            <p>Price: $10</p>
-            <a href="/products/1">View Details</a>
+            <h3><%= product.name %></h3>
+            <p>Rs. <%= product.price %></p>
+            <p class="category"><%= product.category %></p>
+            <a href="/products/<%= product._id %>">View Details</a>
         </div>
-        <div class="product-card">
-            <h3>Product 2</h3>
-            <p>Price: $20</p>
-            <a href="/products/2">View Details</a>
-        </div>
+        <% }) %>
     </div>
+
+    <footer>
+        <p>&copy; 2026 Brand. All rights reserved.</p>
+    </footer>
 </body>
 </html>

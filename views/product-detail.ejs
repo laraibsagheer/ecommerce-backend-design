@@ -1,22 +1,33 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Detail - eCommerce</title>
+    <title><%= product.name %> - eCommerce</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <nav>
-        <h1>🛒 My Shop</h1>
+        <h1>🛒 Brand</h1>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+            <button>🔍</button>
+        </div>
         <a href="/">Home</a>
         <a href="/products">Products</a>
     </nav>
+
     <div class="product-detail">
-        <h2>Product Name</h2>
-        <p>Price: $10</p>
-        <p>Description: This is a great product!</p>
+        <h2><%= product.name %></h2>
+        <p class="price">Rs. <%= product.price %></p>
+        <p><strong>Category:</strong> <%= product.category %></p>
+        <p><strong>Description:</strong> <%= product.description %></p>
+        <p><strong>Stock:</strong> <%= product.stock %> items available</p>
         <a href="/products">Back to Products</a>
     </div>
+
+    <footer>
+        <p>&copy; 2026 Brand. All rights reserved.</p>
+    </footer>
 </body>
 </html>
