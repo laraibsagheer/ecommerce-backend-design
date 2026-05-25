@@ -12,11 +12,11 @@ app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
 
 // MongoDB connection
-mongoose.connect(process.env.MONGO_URI, {
-    serverSelectionTimeoutMS: 5000
-})
-.then(() => console.log('MongoDB connected!'))
-.catch(err => console.log('MongoDB Error:', err.message));
+//mongoose.connect(process.env.MONGO_URI, {
+   // serverSelectionTimeoutMS: 5000
+//})
+//.then(() => console.log('MongoDB connected!'))
+//.catch(err => console.log('MongoDB Error:', err.message));
 
 // Sample products data (jab tak DB connect na ho)
 const sampleProducts = [
